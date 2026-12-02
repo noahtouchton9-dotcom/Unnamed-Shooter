@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shooter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="topbar">
+        <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dropdown">
+            <span class="menu-icon" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </button>
+        <div id="dropdown" aria-hidden="true">
+            <h1>Menu</h1>
+            <div id="dropdown-buttons">
+                <a href="https://burritogames.fun/">
+                    <button class="topbarBtn">BurritoGames Website!</button>
+                </a>
+                <a href="https://burritogames.fun/nchat">
+                    <button class="topbarBtn">NChat!</button>
+                </a>
+            </div>
+        </div>
+        <a href="https://burritogames.fun">
+            <h1>BurritoGames</h1>
+        </a>
+    </div>
+    <div class="game-shell">
+        <canvas id="gameCanvas" width="1000" height="600"></canvas>
+        <div class="shoot-ui" aria-label="Press Z to shoot">
+            <img src="img/ui/z_to_shoot.svg" alt="Z to shoot">
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/save.js"></script>
+    <script>
+        console.log(`
+            ███╗░░██╗░█████╗░░█████╗░██╗░░██╗████████╗░█████╗░██╗░░░██╗░█████╗░██╗░░██╗████████╗░█████╗░███╗░░██╗░█████╗░
+            ████╗░██║██╔══██╗██╔══██╗██║░░██║╚══██╔══╝██╔══██╗██║░░░██║██╔══██╗██║░░██║╚══██╔══╝██╔══██╗████╗░██║██╔══██╗
+            ██╔██╗██║██║░░██║███████║███████║░░░██║░░░██║░░██║██║░░░██║██║░░╚═╝███████║░░░██║░░░██║░░██║██╔██╗██║╚██████║
+            ██║╚████║██║░░██║██╔══██║██╔══██║░░░██║░░░██║░░██║██║░░░██║██║░░██╗██╔══██║░░░██║░░░██║░░██║██║╚████║░╚═══██║
+            ██║░╚███║╚█████╔╝██║░░██║██║░░██║░░░██║░░░╚█████╔╝╚██████╔╝╚█████╔╝██║░░██║░░░██║░░░╚█████╔╝██║░╚███║░█████╔╝
+            ╚═╝░░╚══╝░╚════╝░╚═╝░░╚═╝╚═╝░░╚═╝░░░╚═╝░░░░╚════╝░░╚═════╝░░╚════╝░╚═╝░░╚═╝░░░╚═╝░░░░╚════╝░╚═╝░░╚══╝░╚════╝░`);
+        console.log("Code Written By noahtouchton9")
+    </script>
+</body>
+
+</html>

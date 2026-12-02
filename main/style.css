@@ -1,0 +1,192 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #fff;
+    overflow: hidden;
+}
+
+canvas {
+    border: 2px solid #444;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    display: block;
+}
+
+#topbar {
+    width: 100vw;
+    height: 80px;
+    color: white;
+    text-align: center;
+    background: linear-gradient(135deg, #686871, #4e4e56);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+#menu-btn {
+    width: 56px;
+    height: 56px;
+    position: absolute;
+    left: 18px;
+    top: 12px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+#menu-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+#menu-btn:active {
+    transform: scale(0.94);
+}
+
+#menu-btn:focus-visible {
+    outline: 3px solid #ffb84d;
+    outline-offset: 3px;
+}
+
+.menu-icon {
+    width: 26px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-icon span {
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: currentColor;
+    transition: transform 180ms ease, opacity 180ms ease;
+}
+
+#menu-btn[aria-expanded="true"] .menu-icon span:first-child {
+    transform: translateY(8.5px) rotate(45deg);
+}
+
+#menu-btn[aria-expanded="true"] .menu-icon span:nth-child(2) {
+    opacity: 0;
+}
+
+#menu-btn[aria-expanded="true"] .menu-icon span:last-child {
+    transform: translateY(-8.5px) rotate(-45deg);
+}
+
+#dropdown {
+    position: absolute;
+    left: 18px;
+    top: 72px;
+    width: 280px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    background: rgba(38, 38, 44, 0.97);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top left;
+    transition: opacity 180ms ease, visibility 180ms ease, transform 180ms ease;
+}
+
+#dropdown.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+#dropdown h1 {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+#dropdown-buttons {
+    display: grid;
+    gap: 8px;
+}
+
+#dropdown-buttons a {
+    text-decoration: none;
+}
+
+.topbarBtn {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: #5b5b64;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.topbarBtn:hover {
+    background: #74747f;
+    transform: translateX(3px);
+}
+
+.topbarBtn:focus-visible {
+    outline: 3px solid #ffb84d;
+    outline-offset: 2px;
+}
+
+#topbar h1 {
+    font-size: clamp(20px, 3vw, 30px);
+    letter-spacing: 0.02em;
+}
+
+#topbar a {
+    text-decoration: none;
+    color: white;
+}
+
+#tobar a:active {
+    color: rgb(164, 164, 164)
+}
+
+.game-shell {
+    position: relative;
+}
+
+.shoot-ui {
+    position: absolute;
+    left: 20px;
+    bottom: 30px;
+    width: 120px;
+    height: 120px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.shoot-ui img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
